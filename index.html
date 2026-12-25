@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Barrelful, carnes ahumadas al cilindro en Cochabamba</title>
+<meta name="description" content="Pollo y costillitas de cerdo ahumados al cilindro, y carnes a la parrilla. Mirá la carta y mandá tu pedido por WhatsApp.">
+<meta name="theme-color" content="#15110f">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--hollin:#15110f;--tambor:#bf2d1a;--cemento:#c9c7c2;--hueso:#f7f3ed;--brasa:#ff8a3d;--m:clamp(20px,4.5vw,72px);--sale:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;background:var(--hollin);color:var(--hueso);overflow-x:clip}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+h1,h2,h3,.precio,.barra b,.total{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.88;text-wrap:balance}
+h2{font-size:clamp(64px,11vw,176px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;background:var(--hueso);color:var(--hollin);font-weight:600;text-decoration:none;border-radius:3px;transition:transform .16s var(--sale)}
+.btn:active{transform:scale(.97)}
+.btn.rojo{background:var(--tambor);color:#fff}
+
+/* portada: el logo es la tapa del cilindro */
+.portada{--r:70vmax;--ini:.27;position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0d0a09}
+.boca{position:absolute;inset:0;clip-path:circle(var(--r) at 50% var(--c,42%))}
+.boca::after{content:"";position:absolute;inset:0;background:linear-gradient(#15110f66,#15110f00 26%,#15110f00 45%,#15110fe6 92%)}
+.boca video{object-position:46% 50%;filter:contrast(1.14) saturate(1.3) brightness(.94)}
+.aro{position:absolute;left:50%;top:var(--c,42%);width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1);border-radius:50%;box-shadow:0 0 0 2.4vmin var(--tambor),0 0 0 3.6vmin #7d1b0f;pointer-events:none}
+@media(max-aspect-ratio:4/5){.portada{--r:min(57vw,27svh);--ini:.65}.boca video{position:absolute;top:calc(var(--c,42%) - var(--r));height:calc(var(--r)*2);object-position:50% 50%}.boca::after{display:none}.portada{--c:36%}}
+.tapa{position:absolute;left:50%;top:var(--c,42%);width:min(82vmin,560px);aspect-ratio:1;margin:0;padding:0;transform:translate(-50%,-50%);border-radius:50%;background:var(--tambor);box-shadow:0 0 0 min(1.2vmin,8px) #7d1b0f,0 30px 80px #000;visibility:hidden}
+.tapa img{position:absolute;inset:4.2%;width:91.6%;height:91.6%;border-radius:50%}
+.tapa::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#0000 0 12%,#fff5 20%,#0000 30% 60%,#0003 72%,#0000 84%)}
+.js .boca{clip-path:circle(min(38vmin,262px) at 50% var(--c,42%))}
+.js .tapa{visibility:visible}
+.js .txt,.js .marca,.js .pausa{opacity:0}
+.js .aro{transform:scale(var(--ini));opacity:0}
+.abierta .aro{transform:none;opacity:1;transition:transform 1.9s .55s cubic-bezier(.6,0,.2,1),opacity .01s .5s}
+.abierta .boca{clip-path:circle(var(--r) at 50% var(--c,42%));transition:clip-path 1.9s .55s cubic-bezier(.6,0,.2,1)}
+.abierta .tapa{transform:translate(46vw,-125vh) rotate(64deg);visibility:hidden;transition:transform 1.25s cubic-bezier(.6,-.12,.5,1),visibility 0s 1.25s}
+.abierta .txt{opacity:1;transition:opacity .9s 1.5s}
+.abierta .marca,.abierta .pausa{opacity:1;transition:opacity .5s 1.3s}
+.humo i{position:absolute;left:50%;top:var(--c,42%);width:70vmin;height:70vmin;margin:-35vmin;border-radius:50%;background:radial-gradient(#d9d6d2b0,#d9d6d200 66%);opacity:0;pointer-events:none}
+.abierta .humo i{animation:humo 3.6s .25s ease-out both}
+.abierta .humo i:nth-child(2){--x:-34vw;animation-delay:.45s}.abierta .humo i:nth-child(3){--x:30vw;animation-delay:.7s}
+@keyframes humo{0%{opacity:0;transform:scale(.5)}22%{opacity:.85}100%{opacity:0;transform:translate(var(--x,0),-46vh) scale(2.4)}}
+.marca{position:absolute;z-index:3;left:var(--m);top:max(18px,env(safe-area-inset-top));width:68px;height:68px}
+.txt{position:absolute;inset:auto var(--m) max(30px,env(safe-area-inset-bottom));display:grid;gap:18px}
+h1{font-size:min(23.4vw,40svh);letter-spacing:-.012em;margin-left:-.03em}
+.txt p{font-size:clamp(18px,1.6vw,23px);max-width:31ch;line-height:1.35}
+@media(min-width:900px){.txt{grid-template-columns:1fr auto;align-items:end}h1{font-size:min(17vw,46svh)}.txt div{padding-bottom:1.6vw}}
+.txt .btn{margin-top:18px}
+
+.pausa{position:absolute;z-index:4;right:var(--m);top:max(22px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;background:#15110fb8;display:grid;place-items:center}
+.pausa svg{width:18px;height:18px;fill:currentColor}
+.pausa .ir,.quieta .pausa .pa{display:none}.quieta .pausa .ir{display:block}
+.saltos{position:sticky;z-index:10;top:0;display:flex;justify-content:center;gap:clamp(0px,3vw,44px);background:var(--hollin);padding:env(safe-area-inset-top) 6px 0}
+.saltos a{display:grid;place-items:center;min-height:54px;padding:0 clamp(9px,2.6vw,18px);text-decoration:none;font-weight:600;font-size:clamp(15px,4.2vw,17px);border-bottom:4px solid transparent;border-top:4px solid transparent;transition:border-color .2s}
+.saltos a[aria-current]{border-bottom-color:var(--brasa)}
+main section{scroll-margin-top:calc(54px + env(safe-area-inset-top))}
+@media(hover:hover){.btn:hover{background:#fff}.btn.rojo:hover{background:#a32313}.local .btn:hover{background:#000}.local .btn.claro:hover{background:#15110f14}.saltos a:hover{border-bottom-color:#ffffff66}.saltos a[aria-current]:hover{border-bottom-color:var(--brasa)}}
+html:has(dialog[open]){overflow:hidden}
+
+/* carta */
+.parte{display:grid}
+.parte>figure{height:104vw;overflow:hidden}
+.parte>figure img{object-position:50% 60%}
+.lista{padding:clamp(52px,8vw,120px) var(--m)}
+.lista>p{max-width:42ch;margin-top:18px}
+.cil{background:var(--tambor)}
+.par{background:var(--hollin)}
+.plato{padding:30px 0;border-top:2px solid #ffffff3d}
+.plato:first-of-type{margin-top:44px}
+.plato>img{height:auto;aspect-ratio:4/3;margin-bottom:22px}
+.plato h3{font-size:clamp(38px,4vw,60px)}
+.plato>p{margin:10px 0 20px;max-width:46ch}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.precio,.total,.barra b{text-transform:none}
+.precio{font-size:42px;white-space:nowrap}
+.precio small{font:500 16px Barlow,Arial,sans-serif;text-transform:none;margin-right:6px}
+.nota{border-top:2px solid #ffffff3d;padding-top:22px;font-size:16px}
+@media(min-width:900px){
+.parte{grid-template-columns:1fr 1fr}
+.parte>figure{position:sticky;top:54px;height:calc(100svh - 54px)}
+.par>figure{order:2}
+}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.parte>figure img{animation:acerca linear both;animation-timeline:view()}
+@keyframes acerca{from{transform:scale(1.18)}to{transform:none}}}}
+
+.cost{position:relative;background:#0d0a09;display:grid;min-height:100svh}
+.cost>video{position:absolute;inset:0}
+.cost::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0a0900 40%,#0d0a09ee 88%)}
+.cost>div{position:relative;z-index:2;align-self:end;padding:0 var(--m) 52px}
+.cost h2{font-size:clamp(56px,min(19.5vw,40px + 9.2vw),172px)}
+.cost p{margin:16px 0 22px;max-width:36ch}
+@media(min-width:900px){.cost>video{left:auto;width:44vw}.cost::before{background:linear-gradient(90deg,#0d0a09 56%,#0d0a0900 78%)}.cost>div{padding-bottom:9vh}}
+
+.local{background:var(--cemento);color:var(--hollin)}
+.local figure{height:clamp(230px,18.1vw,360px)}
+.local figure img{object-position:3% 50%}
+.local>div{padding:clamp(44px,6vw,90px) var(--m) clamp(120px,10vw,170px);display:grid;gap:26px}
+.local h2{color:#a82413}
+.local .btns{align-self:start;display:flex;flex-wrap:wrap;gap:12px}
+.local .btn{background:var(--hollin);color:#fff}
+.local .btn.claro{background:none;color:var(--hollin);box-shadow:inset 0 0 0 2px var(--hollin)}
+@media(min-width:900px){.local>div{grid-template-columns:1.2fr 1fr;column-gap:7vw}.local h2{grid-row:span 2}}
+
+/* pedido */
+.barra{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:66px;padding:10px var(--m) max(10px,env(safe-area-inset-bottom));background:var(--hueso);color:var(--hollin);font-weight:600;transform:translateY(105%);visibility:hidden;transition:transform .35s var(--sale),visibility 0s .35s}
+.barra.si{transform:none;visibility:visible;transition:transform .35s var(--sale)}
+.barra b{font-size:32px}
+.lista-ya :is(.boca,.aro){transition:none!important}
+@media(max-aspect-ratio:4/5){.con .portada{--r:min(57vw,21svh);--c:31%}}
+.con .txt{bottom:calc(84px + env(safe-area-inset-bottom))}
+.con .cost>div{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:none;max-height:92dvh;background:var(--hueso);color:var(--hollin);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0d0a09cc}
+@media(min-width:700px){dialog{margin:auto}}
+dialog[open]{animation:sube .32s var(--sale)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+dialog form{padding:26px 22px 22px;display:grid;gap:22px}
+dialog h3{font-size:46px;padding-right:48px}
+.x{position:absolute;right:12px;top:14px;width:48px;height:48px;font-size:30px;line-height:1}
+fieldset{border:0;padding:0;min-width:0}
+legend,label.t{font-weight:600;margin-bottom:8px;padding:0;display:block}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;display:flex}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ops span{padding:11px 16px;min-height:48px;display:flex;align-items:center;gap:10px;border:2px solid #15110f8c;border-radius:3px}
+.ops input:checked+span{background:var(--tambor);border-color:var(--tambor);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--tambor);outline-offset:2px}
+.ops input:disabled+span{opacity:.5;border-style:dashed}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:48px;height:48px;border:2px solid #15110f8c;border-radius:3px;font-size:24px;line-height:1}
+.cant output{min-width:40px;text-align:center;font-weight:600;font-size:20px}
+.fin{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.fin .btn{flex:1}
+.linea{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:2px solid #15110f1f}
+.linea small{font-size:15px;color:#4b433e;display:block}
+.total{display:flex;justify-content:space-between;font-size:40px}
+input[type=text],textarea{width:100%;min-height:50px;padding:11px 14px;background:#fff;border:2px solid #15110f55;border-radius:3px;font-size:17px}
+.err{color:#a11b0b;font-weight:600}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:#a11b0b!important}
+.barra.nuevo{animation:nuevo .5s var(--sale)}
+@keyframes nuevo{from{background:var(--brasa)}}
+.barra span{text-align:left}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tapa,.humo{display:none}}
+</style>
+</head>
+<body>
+<header class="portada" id="portada">
+  <div class="boca"><video data-v="hero" poster="img/hero.webp" muted loop playsinline aria-label="Costillas y pollo ahumándose en el cilindro"></video></div>
+  <div class="aro" aria-hidden="true"></div>
+  <div class="humo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="tapa" id="tapa" aria-label="Levantar la tapa del cilindro"><img src="img/logo.webp" alt=""></button>
+  <img class="marca" src="img/logo.webp" alt="Barrelful, la mejor carne ahumada" width="68" height="68">
+  <button class="pausa" aria-label="Pausar los videos"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button>
+  <div class="txt">
+    <h1>Barrelful</h1>
+    <div><p>Pollo y costillitas de cerdo ahumados al cilindro, y carnes a la parrilla. En Cochabamba, desde 2019.</p>
+    <a class="btn" href="#carta">Ver la carta</a></div>
+  </div>
+</header>
+<nav class="saltos" aria-label="Partes de la carta"><a href="#carta">Cilindro</a><a href="#costillitas">Costillitas</a><a href="#parrilla">Parrilla</a><a href="#local">Local</a></nav>
+<main>
+<section class="parte cil" id="carta">
+  <figure><img src="img/tabla.webp" alt="Tabla con cerdo ahumado, pierna de pollo al cilindro, papas, fideos y ensalada" width="1080" height="1015"></figure>
+  <div class="lista" id="cil"><h2>Al cilindro</h2></div>
+</section>
+<section class="cost" id="costillitas">
+  <video data-v="costillas" poster="img/costillas.webp" muted loop playsinline aria-label="Costillas de cerdo ahumadas, recién cortadas"></video>
+  <button class="pausa" aria-label="Pausar los videos"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button>
+  <div><h2>Costillitas de&nbsp;cerdo</h2><p>Ahumadas al cilindro, igual que el pollo.</p><a class="btn" data-wa="Hola Barrelful, ¿tienen costillitas de cerdo hoy? ¿Qué precio tienen?">Preguntar si hay hoy</a></div>
+</section>
+<section class="parte par" id="parrilla">
+  <figure><img src="img/parrilla.webp" alt="Corte de res a la parrilla con papas, arroz con queso y ensalada" width="625" height="833" loading="lazy"></figure>
+  <div class="lista" id="par"><h2>A la parrilla</h2></div>
+</section>
+<section class="local" id="local">
+  <figure><img src="img/pared.webp" alt="El salón de Barrelful, con su cartel rojo pintado en la pared" width="1920" height="347" loading="lazy"></figure>
+  <div>
+    <h2>Camino a Sacaba</h2>
+    <p>Calle San Antonio de Padua y avenida Chapare, zona Quintanilla, Cochabamba.</p>
+    <div class="btns">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Barrelful%20Calle%20San%20Antonio%20de%20Padua%20y%20Av.%20Chapare%20Quintanilla%20Cochabamba" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn claro" data-wa="Hola Barrelful, ¿hasta qué hora atienden hoy?">Preguntar el horario</a>
+    </div>
+  </div>
+</section>
+</main>
+<button class="barra" id="barra"><span id="bn" role="status"></span><b id="bt"></b></button>
+<dialog id="dp" aria-labelledby="dpt"></dialog>
+<dialog id="dc" aria-labelledby="dct"></dialog>
+<noscript><p style="padding:24px">Para ver la carta y pedir, escribinos por WhatsApp al 69481022.</p></noscript>
+<script>
+const WA='59169481022';
+const V={hero:'img/hero.mp4',costillas:'img/costillas.mp4'};
+const PAPA=['Papa o papines',['Papas fritas','Papines']];
+const LADO=['Acompañamiento',['Fideos salteado','Arroz graneado con verduras']];
+// Platos y precios tal como están en la carta que mandó Barrelful
+const P=[
+{id:'pollo',en:'cil',n:'Pollo al cilindro',d:'Pollo ahumado al cilindro, fideos salteado o arroz graneado con verduras, papas fritas o papines y ensalada colslaw.',img:'img/pollo.webp',alt:'Pollo entero ahumado al cilindro',tam:[['1/8 económico, sin ensalada',18],['1/8 económico, con ensalada',22],['1/4 de pollo, con ensalada',32]],op:[LADO,PAPA]},
+{id:'personal',en:'cil',n:'Mixto personal',d:'Cerdo ahumado, pollo ahumado al cilindro y chorizo, con 3 guarniciones a elección, salsa barbacoa y chimichurri.',p:50,tres:['Papas fritas','Papines','Arroz graneado','Fideos salteado','Ensalada']},
+{id:'mixto',en:'cil',n:'Mixto al cilindro',d:'Cerdo ahumado, dos presas de pollo ahumado al cilindro, 1 chorizo, papa frita o papines, arroz graneado, fideos salteado, ensalada, salsa barbacoa y chimichurri.',p:85,op:[PAPA]},
+{id:'chaufa',en:'cil',n:'Arroz chaufa',d:'Carne de cerdo ahumado, huevo revuelto, arroz entero, pimentón, cebolla, cebollín, jengibre, ajo y salsas de la casa.',p:28},
+{id:'churrasco',en:'par',n:'Churrasco',d:'Chuleta de res, arroz con queso, papa frita o papines, platanito frito, ensalada fresca y chimichurri.',img:'img/churrasco.webp',alt:'Churrasco con arroz con queso y papas',p:46,op:[PAPA]},
+{id:'bife',en:'par',n:'Bife chorizo',d:'Bife chorizo, arroz con queso, papa frita o papines, platanito frito, ensalada fresca y chimichurri.',p:50,op:[PAPA]},
+{id:'carnes',en:'par',n:'Mixto de carnes',d:'Bife chorizo, pollo ahumado, chorizo, arroz con queso, papas fritas o papines, platanito frito, ensalada fresca y chimichurri.',p:65,op:[PAPA]}];
+const $=s=>document.querySelector(s),wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ped=[];
+for(const p of P)$('#'+p.en).insertAdjacentHTML('beforeend',`<article class="plato">${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy">`:''}<h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${p.tam?`<small>desde</small>Bs ${p.tam[0][1]}`:`Bs ${p.p}`}</span><button class="btn" data-id="${p.id}" aria-label="Pedir ${p.n}">Pedir</button></div></article>`);
+$('#cil').insertAdjacentHTML('beforeend','<p class="nota">¿Algo dulce? Hay tiramisú los viernes, sábados y domingos. Preguntá al hacer tu pedido.</p>');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+// portada
+const po=$('#portada'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const abrir=()=>{po.classList.add('abierta');setTimeout(()=>po.classList.add('lista-ya'),2700)};
+if(!quieto){po.classList.add('js');$('#tapa').onclick=abrir;setTimeout(abrir,1300)}
+// videos: solo corren cuando se ven
+let parado=quieto;const vis=new Set();
+const mover=v=>{if(!parado&&vis.has(v)){if(!v.src)v.src=V[v.dataset.v];v.play().catch(()=>{})}else v.pause()};
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);mover(e.target)}),{rootMargin:'200px'});
+const marcaPausa=()=>{document.body.classList.toggle('quieta',parado);document.querySelectorAll('.pausa').forEach(b=>b.setAttribute('aria-label',parado?'Reproducir los videos':'Pausar los videos'))};
+document.querySelectorAll('.pausa').forEach(b=>b.onclick=()=>{parado=!parado;marcaPausa();document.querySelectorAll('video').forEach(mover)});marcaPausa();
+// parte actual en el menu
+const ls=[...document.querySelectorAll('.saltos a')],cu=new IntersectionObserver(es=>es.forEach(e=>{const l=ls.find(l=>l.hash=='#'+e.target.id);e.isIntersecting?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
+ls.forEach(l=>cu.observe($(l.hash)));
+document.querySelectorAll('video').forEach(v=>ojo.observe(v));
+
+// elegir plato
+const dp=$('#dp'),dc=$('#dc');
+const radios=(n,t,o)=>`<fieldset><legend>${t}</legend><div class="ops">${o.map((x,i)=>`<label><input type="radio" name="${n}" value="${i}" ${i?'':'checked'}><span>${Array.isArray(x)?`${x[0]} <b>Bs ${x[1]}</b>`:x}</span></label>`).join('')}</div></fieldset>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)elegir(P.find(p=>p.id==b.dataset.id));if(e.target==dp||e.target==dc)e.target.close()});
+function elegir(p){let c=1;
+dp.innerHTML=`<form method="dialog" novalidate><button class="x" value="x" aria-label="Cerrar" type="button">×</button><h3 id="dpt">${p.n}</h3>${p.tam?radios('tam','Tamaño',p.tam):''}${(p.op||[]).map((o,i)=>radios('o'+i,o[0],o[1])).join('')}${p.tres?`<fieldset aria-describedby="e3"><legend>Elegí 3 guarniciones</legend><div class="ops">${p.tres.map(x=>`<label><input type="checkbox" name="tres" value="${x}"><span>${x}</span></label>`).join('')}</div><p class="err" id="e3" role="alert"></p></fieldset>`:''}<div class="fin"><div class="cant"><button type="button" data-c="-1" aria-label="Uno menos">−</button><output aria-live="polite">1</output><button type="button" data-c="1" aria-label="Uno más">+</button></div><button class="btn rojo" type="submit"></button></div></form>`;
+const f=dp.firstChild,uno=()=>p.tam?p.tam[+f.tam.value][1]:p.p,marc=()=>[...f.querySelectorAll('[name=tres]:checked')];
+const pinta=()=>{f.querySelector('output').textContent=c;f.querySelector('.rojo').textContent=`Agregar · Bs ${uno()*c}`;if(p.tres){const n=marc().length;f.querySelectorAll('[name=tres]').forEach(i=>i.disabled=n>=3&&!i.checked);if(n==3)f.querySelector('.err').textContent=''}};
+f.onchange=pinta;f.querySelector('.x').onclick=()=>dp.close();
+f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=Math.min(30,Math.max(1,c+ +b.dataset.c));pinta()});
+f.onsubmit=e=>{e.preventDefault();if(p.tres&&marc().length!=3){f.querySelector('.err').textContent=`Te falta elegir ${3-marc().length} de 3 guarniciones.`;f.querySelector('[name=tres]:not(:checked)').focus();return}
+const q=p.op||[],det=[...(p.tam?[p.tam[+f.tam.value][0]]:[]),...q.map((o,i)=>o[1][+f['o'+i].value]),...marc().map(i=>i.value)].join(', ');
+const y=ped.find(l=>l.id==p.id&&l.det==det);y?y.c+=c:ped.push({id:p.id,n:p.n,det,u:uno(),c});dp.close();barra(p.n)};
+pinta();dp.showModal()}
+
+// pedido
+const total=()=>ped.reduce((s,l)=>s+l.u*l.c,0);
+const guarda=()=>{try{sessionStorage.barrelful=JSON.stringify([ped,dat])}catch{}};
+function barra(nuevo){const n=ped.reduce((s,l)=>s+l.c,0);$('#bn').textContent=`Ver mi pedido (${n})`;$('#bt').textContent=`Bs ${total()}`;$('#barra').classList.toggle('si',n>0);document.body.classList.toggle('con',n>0);guarda();if(nuevo){const b=$('#barra');b.classList.remove('nuevo');void b.offsetWidth;b.classList.add('nuevo');$('#bn').textContent=`${nuevo}, agregado`;clearTimeout(barra.t);barra.t=setTimeout(()=>barra(),2200)}}
+const dat={nombre:'',modo:'Paso a recoger',cuando:'',nota:''};
+try{const g=JSON.parse(sessionStorage.barrelful);ped=g[0].filter(l=>P.some(p=>p.id==l.id));Object.assign(dat,g[1])}catch{}
+barra();
+$('#barra').onclick=()=>{verPedido();dc.showModal()};
+function mensaje(){return ['Hola Barrelful, quiero hacer este pedido:','',...ped.map(l=>`${l.c} x ${l.n}${l.det?` (${l.det})`:''}: Bs ${l.u*l.c}`),'',`Total: Bs ${total()}`,`Nombre: ${dat.nombre.trim()}`,dat.modo,...(dat.cuando.trim()?[`Para: ${dat.cuando.trim()}`]:[]),...(dat.nota.trim()?[`Nota: ${dat.nota.trim()}`]:[])].join('\n')}
+function verPedido(){
+dc.innerHTML=`<form novalidate><button class="x" type="button" aria-label="Cerrar">×</button><h3 id="dct">Tu pedido</h3><div>${ped.map((l,i)=>`<div class="linea"><div><b>${l.n}</b><small>${l.det}</small></div><b>Bs ${l.u*l.c}</b><div class="cant"><button type="button" data-i="${i}" data-c="-1" aria-label="Quitar uno de ${l.n}">−</button><output>${l.c}</output><button type="button" data-i="${i}" data-c="1" aria-label="Agregar uno de ${l.n}">+</button></div></div>`).join('')}</div><div class="total"><span>Total</span><span>Bs ${total()}</span></div>
+<fieldset><legend>¿Cómo lo querés?</legend><div class="ops">${['Paso a recoger','Como en el local'].map(m=>`<label><input type="radio" name="modo" value="${m}" ${dat.modo==m?'checked':''}><span>${m}</span></label>`).join('')}</div></fieldset>
+<div><label class="t" for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" maxlength="60" aria-describedby="en" value="${esc(dat.nombre)}"><p class="err" id="en" role="alert"></p></div>
+<div><label class="t" for="cuando">¿Para qué hora? (opcional)</label><input type="text" id="cuando" name="cuando" maxlength="60" value="${esc(dat.cuando)}"></div>
+<div><label class="t" for="nota">Alguna aclaración (opcional)</label><textarea id="nota" name="nota" rows="2" maxlength="300">${esc(dat.nota)}</textarea></div>
+<button class="btn rojo" type="submit">Mandar por WhatsApp</button></form>`;
+const f=dc.firstChild;f.querySelector('.x').onclick=()=>dc.close();
+f.oninput=()=>{for(const k in dat)dat[k]=f[k].value;if(dat.nombre.trim()){f.nombre.removeAttribute('aria-invalid');f.querySelector('.err').textContent=''}guarda()};
+f.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const l=ped[b.dataset.i];l.c=Math.min(30,l.c+ +b.dataset.c);if(!l.c)ped.splice(b.dataset.i,1);barra();if(!ped.length)return dc.close();const y=dc.scrollTop;verPedido();dc.scrollTop=y;(dc.querySelector(`[data-i="${b.dataset.i}"][data-c="${b.dataset.c}"]`)||dc.querySelector('.x')).focus()});
+f.onsubmit=e=>{e.preventDefault();if(!dat.nombre.trim()){f.querySelector('.err').textContent='Escribí tu nombre para que sepan de quién es el pedido.';f.nombre.setAttribute('aria-invalid','true');f.nombre.focus();return}window.open(wa(mensaje()),'_blank','noopener')}}
+</script>
+</body>
+</html>
