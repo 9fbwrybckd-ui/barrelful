@@ -152,6 +152,7 @@ input[type=text],textarea{width:100%;min-height:50px;padding:11px 14px;backgroun
 @keyframes nuevo{from{background:var(--brasa)}}
 .barra span{text-align:left}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tapa,.humo{display:none}}
+.plato.no img{filter:grayscale(1);opacity:.55}.plato.no h3,.plato.no .precio{opacity:.6}.hoyno{display:inline-flex;align-items:center;min-height:52px;font:600 18px/1 Barlow,sans-serif}[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -199,25 +200,18 @@ input[type=text],textarea{width:100%;min-height:50px;padding:11px 14px;backgroun
 <dialog id="dp" aria-labelledby="dpt"></dialog>
 <dialog id="dc" aria-labelledby="dct"></dialog>
 <noscript><p style="padding:24px">Para ver la carta y pedir, escribinos por WhatsApp al 69481022.</p></noscript>
+<script src="platos.js"></script>
 <script>
 const WA='59169481022';
 const V={hero:'img/hero.mp4',costillas:'img/costillas.mp4'};
-const PAPA=['Papa o papines',['Papas fritas','Papines']];
-const LADO=['Acompañamiento',['Fideos salteado','Arroz graneado con verduras']];
-// Platos y precios tal como están en la carta que mandó Barrelful
-const P=[
-{id:'pollo',en:'cil',n:'Pollo al cilindro',d:'Pollo ahumado al cilindro, fideos salteado o arroz graneado con verduras, papas fritas o papines y ensalada colslaw.',img:'img/pollo.webp',alt:'Pollo entero ahumado al cilindro',tam:[['1/8 económico, sin ensalada',18],['1/8 económico, con ensalada',22],['1/4 de pollo, con ensalada',32]],op:[LADO,PAPA]},
-{id:'personal',en:'cil',n:'Mixto personal',d:'Cerdo ahumado, pollo ahumado al cilindro y chorizo, con 3 guarniciones a elección, salsa barbacoa y chimichurri.',p:50,tres:['Papas fritas','Papines','Arroz graneado','Fideos salteado','Ensalada']},
-{id:'mixto',en:'cil',n:'Mixto al cilindro',d:'Cerdo ahumado, dos presas de pollo ahumado al cilindro, 1 chorizo, papa frita o papines, arroz graneado, fideos salteado, ensalada, salsa barbacoa y chimichurri.',p:85,op:[PAPA]},
-{id:'chaufa',en:'cil',n:'Arroz chaufa',d:'Carne de cerdo ahumado, huevo revuelto, arroz entero, pimentón, cebolla, cebollín, jengibre, ajo y salsas de la casa.',p:28},
-{id:'churrasco',en:'par',n:'Churrasco',d:'Chuleta de res, arroz con queso, papa frita o papines, platanito frito, ensalada fresca y chimichurri.',img:'img/churrasco.webp',alt:'Churrasco con arroz con queso y papas',p:46,op:[PAPA]},
-{id:'bife',en:'par',n:'Bife chorizo',d:'Bife chorizo, arroz con queso, papa frita o papines, platanito frito, ensalada fresca y chimichurri.',p:50,op:[PAPA]},
-{id:'carnes',en:'par',n:'Mixto de carnes',d:'Bife chorizo, pollo ahumado, chorizo, arroz con queso, papas fritas o papines, platanito frito, ensalada fresca y chimichurri.',p:65,op:[PAPA]}];
 const $=s=>document.querySelector(s),wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ped=[];
-for(const p of P)$('#'+p.en).insertAdjacentHTML('beforeend',`<article class="plato">${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy">`:''}<h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${p.tam?`<small>desde</small>Bs ${p.tam[0][1]}`:`Bs ${p.p}`}</span><button class="btn" data-id="${p.id}" aria-label="Pedir ${p.n}">Pedir</button></div></article>`);
-$('#cil').insertAdjacentHTML('beforeend','<p class="nota">¿Algo dulce? Hay tiramisú los viernes, sábados y domingos. Preguntá al hacer tu pedido.</p>');
+function carta(){const g=aplicar();document.querySelectorAll('.plato,.lista .nota').forEach(e=>e.remove());
+for(const p of P)$('#'+p.en).insertAdjacentHTML('beforeend',`<article class="plato${p.off?' no':''}">${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy">`:''}<h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${p.tam?`<small>desde</small>Bs ${Math.min(...p.tam.map(t=>t[1]))}`:`Bs ${p.p}`}</span>${p.off?'<b class="hoyno">Hoy no hay</b>':`<button class="btn" data-id="${p.id}" aria-label="Pedir ${p.n}">Pedir</button>`}</div></article>`);
+if(!g.tiramisu?.off)$('#cil').insertAdjacentHTML('beforeend','<p class="nota">¿Algo dulce? Hay tiramisú los viernes, sábados y domingos. Preguntá al hacer tu pedido.</p>');
+const no=!!g.costillitas?.off,c=$('#costillitas');c.querySelector('p').textContent=no?'Hoy no hay costillitas.':'Ahumadas al cilindro, igual que el pollo.';c.querySelector('a').hidden=no}
+carta();
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 
 // portada
@@ -254,8 +248,11 @@ pinta();dp.showModal()}
 const total=()=>ped.reduce((s,l)=>s+l.u*l.c,0);
 const guarda=()=>{try{sessionStorage.barrelful=JSON.stringify([ped,dat])}catch{}};
 function barra(nuevo){const n=ped.reduce((s,l)=>s+l.c,0);$('#bn').textContent=`Ver mi pedido (${n})`;$('#bt').textContent=`Bs ${total()}`;$('#barra').classList.toggle('si',n>0);document.body.classList.toggle('con',n>0);guarda();if(nuevo){const b=$('#barra');b.classList.remove('nuevo');void b.offsetWidth;b.classList.add('nuevo');$('#bn').textContent=`${nuevo}, agregado`;clearTimeout(barra.t);barra.t=setTimeout(()=>barra(),2200)}}
+// saca del pedido lo apagado o lo que cambió de precio
+const limpia=()=>{ped=ped.filter(l=>P.some(p=>p.id==l.id&&!p.off&&(p.tam?p.tam.some(t=>l.det.startsWith(t[0])&&t[1]==l.u):p.p==l.u)))};
+addEventListener('storage',e=>{if(e.key==CLAVE||e.key===null){carta();limpia();barra();if(dp.open)dp.close();if(dc.open)dc.close()}});
 const dat={nombre:'',modo:'Paso a recoger',cuando:'',nota:''};
-try{const g=JSON.parse(sessionStorage.barrelful);ped=g[0].filter(l=>P.some(p=>p.id==l.id));Object.assign(dat,g[1])}catch{}
+try{const g=JSON.parse(sessionStorage.barrelful);ped=g[0];limpia();Object.assign(dat,g[1])}catch{}
 barra();
 $('#barra').onclick=()=>{verPedido();dc.showModal()};
 function mensaje(){return ['Hola Barrelful, quiero hacer este pedido:','',...ped.map(l=>`${l.c} x ${l.n}${l.det?` (${l.det})`:''}: Bs ${l.u*l.c}`),'',`Total: Bs ${total()}`,`Nombre: ${dat.nombre.trim()}`,dat.modo,...(dat.cuando.trim()?[`Para: ${dat.cuando.trim()}`]:[]),...(dat.nota.trim()?[`Nota: ${dat.nota.trim()}`]:[])].join('\n')}
