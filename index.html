@@ -144,9 +144,11 @@ legend,label.t{font-weight:600;margin-bottom:8px;padding:0;display:block}
 .linea{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:2px solid #15110f1f}
 .linea small{font-size:15px;color:#4b433e;display:block}
 .total{display:flex;justify-content:space-between;font-size:40px}
-input[type=text],textarea{width:100%;min-height:50px;padding:11px 14px;background:#fff;border:2px solid #15110f55;border-radius:3px;font-size:17px}
+input[type=text],input[type=time],textarea{width:100%;min-height:50px;padding:11px 14px;background:#fff;border:2px solid #15110f55;border-radius:3px;font-size:17px}
 .err{color:#a11b0b;font-weight:600}
 .err:empty{display:none}
+.envio{display:grid;gap:16px;padding:18px;background:#e9e2d6;border-radius:3px}.envio[hidden]{display:none}.envio .btn{width:100%;background:var(--hollin);color:#fff;border:0}.envio .btn[disabled]{opacity:.6}
+.ayuda{margin-top:8px;font-size:16px}.ayuda a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}.ayuda:empty{display:none}
 [aria-invalid=true]{border-color:#a11b0b!important}
 .barra.nuevo{animation:nuevo .5s var(--sale)}
 @keyframes nuevo{from{background:var(--brasa)}}
@@ -251,22 +253,31 @@ function barra(nuevo){const n=ped.reduce((s,l)=>s+l.c,0);$('#bn').textContent=`V
 // saca del pedido lo apagado o lo que cambió de precio
 const limpia=()=>{ped=ped.filter(l=>P.some(p=>p.id==l.id&&!p.off&&(p.tam?p.tam.some(t=>l.det.startsWith(t[0])&&t[1]==l.u):p.p==l.u)))};
 addEventListener('storage',e=>{if(e.key==CLAVE||e.key===null){carta();limpia();barra();if(dp.open)dp.close();if(dc.open)dc.close()}});
-const dat={nombre:'',modo:'Paso a recoger',cuando:'',nota:''};
+const ENVIO='Envío a domicilio',MODOS={'Paso a recoger':'¿A qué hora pasás?',[ENVIO]:'¿A qué hora te lo mandamos?','Como en el local':'¿A qué hora venís?'};
+const dat={nombre:'',modo:'Paso a recoger',ubic:'',dir:'',cuando:'',nota:''};
+const mapa=u=>`https://maps.google.com/?q=${u}`;
 try{const g=JSON.parse(sessionStorage.barrelful);ped=g[0];limpia();Object.assign(dat,g[1])}catch{}
 barra();
 $('#barra').onclick=()=>{verPedido();dc.showModal()};
-function mensaje(){return ['Hola Barrelful, quiero hacer este pedido:','',...ped.map(l=>`${l.c} x ${l.n}${l.det?` (${l.det})`:''}: Bs ${l.u*l.c}`),'',`Total: Bs ${total()}`,`Nombre: ${dat.nombre.trim()}`,dat.modo,...(dat.cuando.trim()?[`Para: ${dat.cuando.trim()}`]:[]),...(dat.nota.trim()?[`Nota: ${dat.nota.trim()}`]:[])].join('\n')}
+function mensaje(){return ['Hola Barrelful, quiero hacer este pedido:','',...ped.map(l=>`${l.c} x ${l.n}${l.det?` (${l.det})`:''}: Bs ${l.u*l.c}`),'',`Total: Bs ${total()}${dat.modo==ENVIO?' (sin el envío)':''}`,`Nombre: ${dat.nombre.trim()}`,`Entrega: ${dat.modo}`,...(dat.modo==ENVIO?[...(dat.dir.trim()?[`Dirección: ${dat.dir.trim()}`]:[]),...(dat.ubic?[`Ubicación: ${mapa(dat.ubic)}`]:[])]:[]),`Hora: ${dat.cuando||'lo antes posible'}`,...(dat.nota.trim()?[`Nota: ${dat.nota.trim()}`]:[])].join('\n')}
 function verPedido(){
 dc.innerHTML=`<form novalidate><button class="x" type="button" aria-label="Cerrar">×</button><h3 id="dct">Tu pedido</h3><div>${ped.map((l,i)=>`<div class="linea"><div><b>${l.n}</b><small>${l.det}</small></div><b>Bs ${l.u*l.c}</b><div class="cant"><button type="button" data-i="${i}" data-c="-1" aria-label="Quitar uno de ${l.n}">−</button><output>${l.c}</output><button type="button" data-i="${i}" data-c="1" aria-label="Agregar uno de ${l.n}">+</button></div></div>`).join('')}</div><div class="total"><span>Total</span><span>Bs ${total()}</span></div>
-<fieldset><legend>¿Cómo lo querés?</legend><div class="ops">${['Paso a recoger','Como en el local'].map(m=>`<label><input type="radio" name="modo" value="${m}" ${dat.modo==m?'checked':''}><span>${m}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>¿Cómo lo querés?</legend><div class="ops">${Object.keys(MODOS).map(m=>`<label><input type="radio" name="modo" value="${m}" ${dat.modo==m?'checked':''}><span>${m}</span></label>`).join('')}</div></fieldset>
+<div class="envio" id="envio" ${dat.modo==ENVIO?'':'hidden'}><div><button class="btn" type="button" id="gps">Usar mi ubicación</button><p class="ayuda" id="gt" role="status"></p><input type="hidden" name="ubic" value="${esc(dat.ubic)}"></div>
+<div><label class="t" for="dir">Dirección o referencia</label><input type="text" id="dir" name="dir" autocomplete="street-address" maxlength="160" aria-describedby="ed" value="${esc(dat.dir)}"><p class="err" id="ed" role="alert"></p></div><p>El costo del envío te lo confirman por WhatsApp.</p></div>
 <div><label class="t" for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" maxlength="60" aria-describedby="en" value="${esc(dat.nombre)}"><p class="err" id="en" role="alert"></p></div>
-<div><label class="t" for="cuando">¿Para qué hora? (opcional)</label><input type="text" id="cuando" name="cuando" maxlength="60" value="${esc(dat.cuando)}"></div>
+<div><label class="t" for="cuando" id="ch">${MODOS[dat.modo]}</label><input type="time" id="cuando" name="cuando" value="${esc(dat.cuando)}" aria-describedby="ca"><p class="ayuda" id="ca">Si la dejás vacía, va «lo antes posible».</p></div>
 <div><label class="t" for="nota">Alguna aclaración (opcional)</label><textarea id="nota" name="nota" rows="2" maxlength="300">${esc(dat.nota)}</textarea></div>
 <button class="btn rojo" type="submit">Mandar por WhatsApp</button></form>`;
 const f=dc.firstChild;f.querySelector('.x').onclick=()=>dc.close();
-f.oninput=()=>{for(const k in dat)dat[k]=f[k].value;if(dat.nombre.trim()){f.nombre.removeAttribute('aria-invalid');f.querySelector('.err').textContent=''}guarda()};
+const bien=(c,e)=>{c.removeAttribute('aria-invalid');$(e).textContent=''},mal=(c,e,t)=>{$(e).textContent=t;c.setAttribute('aria-invalid','true');c.focus()};
+const verGps=t=>{$('#gps').textContent=dat.ubic?'Actualizar mi ubicación':'Usar mi ubicación';$('#gt').innerHTML=t||(dat.ubic?`Ubicación lista. <a href="${mapa(dat.ubic)}" target="_blank" rel="noopener">Ver en el mapa</a>`:'')};verGps();
+f.oninput=()=>{for(const k in dat)dat[k]=f[k].value;$('#envio').hidden=dat.modo!=ENVIO;$('#ch').textContent=MODOS[dat.modo];if(dat.nombre.trim())bien(f.nombre,'#en');if(dat.dir.trim()||dat.ubic||dat.modo!=ENVIO)bien(f.dir,'#ed');guarda()};
+$('#gps').onclick=()=>{const b=$('#gps'),no=()=>{if(!f.isConnected)return;b.disabled=false;verGps('No pudimos leer tu ubicación. Escribí la dirección acá abajo.');f.dir.focus()};
+if(!navigator.geolocation)return no();b.disabled=true;$('#gt').textContent='Buscando tu ubicación…';
+navigator.geolocation.getCurrentPosition(({coords:c})=>{if(!f.isConnected)return;b.disabled=false;f.ubic.value=`${c.latitude.toFixed(6)},${c.longitude.toFixed(6)}`;f.oninput();verGps();if(c.accuracy>150)$('#gt').insertAdjacentHTML('beforeend','<br>Es aproximada: escribí también la dirección.')},no,{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 f.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const l=ped[b.dataset.i];l.c=Math.min(30,l.c+ +b.dataset.c);if(!l.c)ped.splice(b.dataset.i,1);barra();if(!ped.length)return dc.close();const y=dc.scrollTop;verPedido();dc.scrollTop=y;(dc.querySelector(`[data-i="${b.dataset.i}"][data-c="${b.dataset.c}"]`)||dc.querySelector('.x')).focus()});
-f.onsubmit=e=>{e.preventDefault();if(!dat.nombre.trim()){f.querySelector('.err').textContent='Escribí tu nombre para que sepan de quién es el pedido.';f.nombre.setAttribute('aria-invalid','true');f.nombre.focus();return}window.open(wa(mensaje()),'_blank','noopener')}}
+f.onsubmit=e=>{e.preventDefault();if(dat.modo==ENVIO&&!dat.ubic&&!dat.dir.trim())return mal(f.dir,'#ed','Tocá «Usar mi ubicación» o escribí la dirección.');if(!dat.nombre.trim())return mal(f.nombre,'#en','Escribí tu nombre para que sepan de quién es el pedido.');window.open(wa(mensaje()),'_blank','noopener')}}
 </script>
 </body>
 </html>
